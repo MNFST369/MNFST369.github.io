@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Beards Mobile Mechanics – Panama City Beach, FL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --sand:    #f5e6c0;
+      --cream:   #fdf6e3;
+      --yellow:  #f7c948;
+      --orange:  #e8621a;
+      --rust:    #b84410;
+      --ocean:   #1a6e8e;
+      --deep:    #0d3d52;
+      --mud:     #3b2a1a;
+      --dirt:    #5c3d22;
+      --ink:     #1c1208;
+      --white:   #fff8f0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ══════════════════════════════════════
+       HERO
+    ══════════════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background:
+        linear-gradient(160deg, var(--deep) 0%, var(--ocean) 40%, var(--mud) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px 80px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* Diagonal sand stripe */
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: -5%;
+      width: 110%;
+      height: 160px;
+      background: var(--cream);
+      transform: rotate(-3deg);
+      z-index: 1;
+    }
+
+    /* Wave lines background */
+    .hero-waves {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-waves span {
+      display: block;
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(247,201,72,0.12);
+      animation: ripple 8s infinite ease-out;
+    }
+    .hero-waves span:nth-child(1){ width:400px;height:400px;top:10%;left:-10%; animation-delay:0s; }
+    .hero-waves span:nth-child(2){ width:600px;height:600px;top:20%;right:-15%; animation-delay:2s; }
+    .hero-waves span:nth-child(3){ width:300px;height:300px;bottom:20%;left:30%; animation-delay:4s; }
+
+    @keyframes ripple {
+      0%   { transform: scale(1); opacity:0.4; }
+      100% { transform: scale(1.8); opacity:0; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--orange);
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 2px;
+      margin-bottom: 28px;
+      animation: fadeDown 0.6s ease both;
+    }
+    .logo-badge .dot {
+      width: 7px; height: 7px;
+      background: var(--yellow);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 10vw, 7.5rem);
+      line-height: 0.92;
+      color: var(--white);
+      letter-spacing: 0.03em;
+      animation: fadeDown 0.7s 0.1s ease both;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--yellow);
+      display: block;
+    }
+
+    .hero-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,248,240,0.65);
+      margin-top: 16px;
+      animation: fadeDown 0.7s 0.2s ease both;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      margin-top: 40px;
+      background: var(--orange);
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 16px 48px;
+      border-radius: 2px;
+      border: 2px solid var(--rust);
+      box-shadow: 6px 6px 0 var(--rust);
+      transition: transform 0.15s, box-shadow 0.15s;
+      animation: fadeDown 0.7s 0.35s ease both;
+    }
+    .hero-cta:hover {
+      transform: translate(-3px,-3px);
+      box-shadow: 9px 9px 0 var(--rust);
+    }
+
+    .hero-phone {
+      display: block;
+      margin-top: 18px;
+      color: var(--yellow);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.9rem;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      animation: fadeDown 0.7s 0.4s ease both;
+    }
+    .hero-phone:hover { color: var(--white); }
+
+    /* ══════════════════════════════════════
+       PROBLEM
+    ══════════════════════════════════════ */
+    .problem {
+      background: var(--mud);
+      padding: 100px 24px 80px;
+      position: relative;
+      text-align: center;
+    }
+    .problem::after {
+      content: '';
+      position: absolute;
+      bottom: -50px;
+      left: -5%;
+      width: 110%;
+      height: 120px;
+      background: var(--sand);
+      transform: rotate(2deg);
+      z-index: 1;
+    }
+
+    .section-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 16px;
+    }
+
+    .problem h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1;
+      color: var(--yellow);
+      max-width: 760px;
+      margin: 0 auto 32px;
+    }
+
+    .problem-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .problem-card {
+      background: rgba(255,248,240,0.05);
+      border: 1px solid rgba(247,201,72,0.2);
+      border-radius: 4px;
+      padding: 28px 32px;
+      flex: 1 1 240px;
+      max-width: 280px;
+      text-align: left;
+      transition: background 0.2s;
+    }
+    .problem-card:hover { background: rgba(255,248,240,0.08); }
+
+    .problem-card .icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .problem-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      color: var(--yellow);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .problem-card p {
+      color: rgba(255,248,240,0.7);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* ══════════════════════════════════════
+       SOLUTION
+    ══════════════════════════════════════ */
+    .solution {
+      background: var(--sand);
+      padding: 120px 24px 100px;
+      position: relative;
+    }
+    .solution::after {
+      content: '';
+      position: absolute;
+      bottom: -50px;
+      left: -5%;
+      width: 110%;
+      height: 120px;
+      background: var(--cream);
+      transform: rotate(-2deg);
+      z-index: 1;
+    }
+
+    .solution-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    @media(max-width:680px){
+      .solution-inner { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    .solution-text .section-eyebrow { color: var(--rust); }
+
+    .solution-text h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      line-height: 1;
+      color: var(--deep);
+      margin-bottom: 20px;
+    }
+    .solution-text h2 span { color: var(--orange); }
+
+    .solution-text p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--dirt);
+      margin-bottom: 16px;
+    }
+
+    .solution-perks {
+      list-style: none;
+      margin-top: 20px;
+    }
+    .solution-perks li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 1rem;
+      color: var(--mud);
+      font-weight: 500;
+    }
+    .solution-perks li::before {
+      content: '✔';
+      color: var(--orange);
+      font-size: 1rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .solution-badge {
+      background: var(--deep);
+      color: var(--white);
+      border-radius: 6px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 8px 8px 0 var(--ocean);
+    }
+    .solution-badge .big-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 6rem;
+      color: var(--yellow);
+      line-height: 1;
+      display: block;
+    }
+    .solution-badge .big-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,248,240,0.8);
+      margin-bottom: 24px;
+      display: block;
+    }
+    .solution-badge p {
+      font-size: 0.9rem;
+      color: rgba(255,248,240,0.6);
+      line-height: 1.6;
+    }
+
+    /* ══════════════════════════════════════
+       SERVICES
+    ══════════════════════════════════════ */
+    .services {
+      background: var(--cream);
+      padding: 120px 24px 100px;
+      text-align: center;
+      position: relative;
+    }
+    .services::after {
+      content: '';
+      position: absolute;
+      bottom: -50px;
+      left: -5%;
+      width: 110%;
+      height: 120px;
+      background: var(--deep);
+      transform: rotate(2deg);
+      z-index: 1;
+    }
+
+    .services h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      color: var(--deep);
+      margin-bottom: 10px;
+    }
+    .services .section-eyebrow { color: var(--rust); }
+
+    .services-sub {
+      color: var(--dirt);
+      font-size: 1rem;
+      margin-bottom: 52px;
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .service-tile {
+      background: var(--white);
+      border: 2px solid var(--sand);
+      border-radius: 4px;
+      padding: 28px 20px;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+    .service-tile:hover {
+      transform: translateY(-5px);
+      border-color: var(--orange);
+      box-shadow: 0 8px 24px rgba(232,98,26,0.15);
+    }
+    .service-tile .s-icon {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .service-tile h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--deep);
+    }
+
+    /* ══════════════════════════════════════
+       TESTIMONIALS
+    ══════════════════════════════════════ */
+    .testimonials {
+      background: var(--deep);
+      padding: 120px 24px 100px;
+      position: relative;
+    }
+    .testimonials::after {
+      content: '';
+      position: absolute;
+      bottom: -50px;
+      left: -5%;
+      width: 110%;
+      height: 120px;
+      background: var(--mud);
+      transform: rotate(-2deg);
+      z-index: 1;
+    }
+
+    .testimonials h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      color: var(--yellow);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .testimonials .section-eyebrow {
+      text-align: center;
+      color: rgba(255,248,240,0.5);
+      margin-bottom: 16px;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 960px;
+      margin: 52px auto 0;
+    }
+
+    .testimonial-card {
+      background: rgba(255,248,240,0.05);
+      border: 1px solid rgba(247,201,72,0.15);
+      border-radius: 4px;
+      padding: 32px;
+    }
+
+    .stars {
+      color: var(--yellow);
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .testimonial-card blockquote {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: rgba(255,248,240,0.8);
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+    .testimonial-card cite {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      font-style: normal;
+    }
+
+    /* ══════════════════════════════════════
+       CONTACT
+    ══════════════════════════════════════ */
+    .contact {
+      background: var(--mud);
+      padding: 120px 24px 100px;
+      position: relative;
+    }
+
+    .contact-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .contact .section-eyebrow { color: var(--yellow); text-align: center; }
+
+    .contact h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      color: var(--white);
+      text-align: center;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .contact h2 span { color: var(--orange); }
+
+    .contact-intro {
+      text-align: center;
+      color: rgba(255,248,240,0.65);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 48px;
+      max-width: 580px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Form */
+    .contact-form {
+      background: rgba(255,248,240,0.04);
+      border: 1px solid rgba(247,201,72,0.2);
+      border-radius: 6px;
+      padding: 44px 40px;
+    }
+
+    @media(max-width:520px){ .contact-form { padding: 28px 20px; } }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media(max-width:560px){ .form-row { grid-template-columns: 1fr; } }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,248,240,0.06);
+      border: 1.5px solid rgba(247,201,72,0.25);
+      border-radius: 3px;
+      padding: 12px 16px;
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.97rem;
+      transition: border-color 0.2s, background 0.2s;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    .form-group select option { background: var(--mud); color: var(--white); }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255,248,240,0.3);
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--orange);
+      background: rgba(255,248,240,0.09);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 8px;
+      background: var(--orange);
+      color: var(--white);
+      border: 2px solid var(--rust);
+      box-shadow: 5px 5px 0 var(--rust);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.12em;
+      padding: 18px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .form-submit:hover {
+      transform: translate(-3px,-3px);
+      box-shadow: 8px 8px 0 var(--rust);
+    }
+
+    .form-note {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: rgba(255,248,240,0.35);
+    }
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    footer {
+      background: var(--ink);
+      padding: 40px 24px;
+      text-align: center;
+      color: rgba(255,248,240,0.35);
+      font-size: 0.85rem;
+    }
+    footer strong {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.1em;
+      color: var(--yellow);
+      margin-bottom: 6px;
+    }
+    footer a { color: var(--orange); text-decoration: none; }
+    footer a:hover { color: var(--yellow); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity:0; transform: translateY(-20px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    /* Intersection observer fade-in */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── STICKY HEADER ── */
+    .sticky-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(13,61,82,0.96);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transform: translateY(-100%);
+      transition: transform 0.4s;
+      border-bottom: 2px solid var(--orange);
+    }
+    .sticky-bar.show { transform: translateY(0); }
+    .sticky-bar .bar-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+      color: var(--yellow);
+    }
+    .sticky-bar a.bar-cta {
+      background: var(--orange);
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 8px 22px;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .sticky-bar a.bar-cta:hover { background: var(--rust); }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY BAR -->
+  <div class="sticky-bar" id="stickyBar">
+    <span class="bar-name">🔧 Big Beards Mobile Mechanics</span>
+    <a href="#contact" class="bar-cta">Get a Quote</a>
+  </div>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero" id="top">
+    <div class="hero-waves">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="hero-content">
+      <span class="logo-badge"><span class="dot"></span> Panama City Beach, FL <span class="dot"></span></span>
+      <h1>Big Beards<em>Mobile Mechanics</em></h1>
+      <p class="hero-sub">We Come to You — Home, Work, or Anywhere</p>
+      <a href="#contact" class="hero-cta">Get a Free Quote Today</a>
+      <!-- ⬇ REPLACE with your actual phone number -->
+      <a href="tel:+18501234567" class="hero-phone">📞 (850) 123-4567</a>
+    </div>
+  </section>
+
+  <!-- ══ PROBLEM ══ -->
+  <section class="problem" id="problem">
+    <div class="section-eyebrow">Sound familiar?</div>
+    <h2>Life's Too Busy for a Broken-Down Car</h2>
+    <div class="problem-cards">
+      <div class="problem-card reveal">
+        <span class="icon">⏰</span>
+        <h3>No Time for the Shop</h3>
+        <p>You work all week, you've got family at home — who has time to drop off a car and wait around for hours?</p>
+      </div>
+      <div class="problem-card reveal">
+        <span class="icon">💸</span>
+        <h3>Shops Charge Way Too Much</h3>
+        <p>Getting quoted hundreds of dollars for a simple job? Big shops love adding on fees you never asked for.</p>
+      </div>
+      <div class="problem-card reveal">
+        <span class="icon">🚗</span>
+        <h3>That "Small Issue" Keeps Growing</h3>
+        <p>Ignore a small problem long enough and it becomes an expensive nightmare. Don't let that happen to you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SOLUTION ══ -->
+  <section class="solution" id="about">
+    <div class="solution-inner">
+      <div class="solution-text reveal">
+        <div class="section-eyebrow">The Big Beards difference</div>
+        <h2>Your Mechanic <span>Comes to You</span></h2>
+        <p>We are a local mobile mechanic service with over 10 years of hands-on experience with cars and trucks right here in Panama City Beach. We roll out to wherever your vehicle is — your driveway, your workplace, anywhere.</p>
+        <p>No waiting rooms. No towing fees. No mystery charges. Just honest, flat local rates that big shops can't touch.</p>
+        <ul class="solution-perks">
+          <li>We come to your home, job, or any location</li>
+          <li>Flat, upfront local rates — no surprises</li>
+          <li>10+ years experience with cars & trucks</li>
+          <li>Don't wait until a small issue becomes a big bill</li>
+          <li>Quick response — call or fill out the form below</li>
+        </ul>
+      </div>
+      <div class="solution-badge reveal">
+        <span class="big-num">10+</span>
+        <span class="big-label">Years of Experience</span>
+        <p>Serving drivers across Panama City Beach and the surrounding area with honest work and fair prices.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SERVICES ══ -->
+  <section class="services" id="services">
+    <div class="section-eyebrow">What we fix</div>
+    <h2>Our Services</h2>
+    <p class="services-sub">From quick maintenance to more complex repairs — if it drives, we can help.</p>
+    <div class="services-grid">
+      <div class="service-tile reveal">
+        <span class="s-icon">🛢️</span>
+        <h3>Oil Change</h3>
+      </div>
+      <div class="service-tile reveal">
+        <span class="s-icon">🛑</span>
+        <h3>Brakes & Rotors</h3>
+      </div>
+      <div class="service-tile reveal">
+        <span class="s-icon">🔋</span>
+        <h3>Battery Replacement</h3>
+      </div>
+      <div class="service-tile reveal">
+        <span class="s-icon">❄️</span>
+        <h3>A/C Diagnostics</h3>
+      </div>
+      <div class="service-tile reveal">
+        <span class="s-icon">🔧</span>
+        <h3>Engine Diagnostics</h3>
+      </div>
+      <div class="service-tile reveal">
+        <span class="s-icon">💧</span>
+        <h3>Fluid Services</h3>
+      </div>
+      <div class="service-tile reveal">
+        <span class="s-icon">⚙️</span>
+        <h3>Belts & Hoses</h3>
+      </div>
+      <div class="service-tile reveal">
+        <span class="s-icon">💡</span>
+        <h3>Electrical Issues</h3>
+      </div>
+      <div class="service-tile reveal">
+        <span class="s-icon">🚘</span>
+        <h3>Pre-Purchase Inspection</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TESTIMONIALS ══ -->
+  <section class="testimonials" id="reviews">
+    <div class="section-eyebrow">Happy customers</div>
+    <h2>What People Are Saying</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <span class="stars">★★★★★</span>
+        <blockquote>"Called in the morning and he was at my driveway by noon. Fixed my brakes same day for way less than what Midas quoted me. Couldn't believe it."</blockquote>
+        <cite>— Mike T., Panama City Beach</cite>
+      </div>
+      <div class="testimonial-card reveal">
+        <span class="stars">★★★★★</span>
+        <blockquote>"Super honest guy. Told me exactly what was wrong, gave me a fair flat price, and got it done right there in my work parking lot. No hassle at all."</blockquote>
+        <cite>— Jenna R., Lynn Haven</cite>
+      </div>
+      <div class="testimonial-card reveal">
+        <span class="stars">★★★★★</span>
+        <blockquote>"Battery died at Walmart and he came out within the hour. Great prices and really knows his stuff. This is the only mechanic I'm calling from now on."</blockquote>
+        <cite>— Carlos M., Panama City</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ══ -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div class="section-eyebrow">Ready to get it fixed?</div>
+      <h2>Call Us or <span>Drop Us a Line</span></h2>
+      <p class="contact-intro">
+        Don't let that small issue turn into a big problem on the road. Give us a call or fill out the form below and we'll reach out to set up a time that works for you.
+      </p>
+
+      <div class="contact-form reveal">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="John Smith" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="(850) 000-0000" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@email.com" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="vehicle">Vehicle (Year / Make / Model)</label>
+            <input type="text" id="vehicle" name="vehicle" placeholder="e.g. 2018 Ford F-150" />
+          </div>
+          <div class="form-group">
+            <label for="location">Your Location</label>
+            <input type="text" id="location" name="location" placeholder="e.g. Panama City Beach" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="issue">Describe the Issue</label>
+          <textarea id="issue" name="issue" placeholder="Tell us what's going on with your vehicle..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-time">Best Time to Contact You</label>
+          <select id="contact-time" name="contact-time">
+            <option value="" disabled selected>Select a time window...</option>
+            <option>Morning (8am – 12pm)</option>
+            <option>Afternoon (12pm – 4pm)</option>
+            <option>Evening (4pm – 7pm)</option>
+            <option>Anytime works</option>
+          </select>
+        </div>
+
+        <button type="button" class="form-submit" onclick="handleSubmit()">Send My Request →</button>
+        <p class="form-note">We'll never share your info. A real person will reach out to you directly.</p>
+      </div>
+
+      <!-- Success message (hidden by default) -->
+      <div id="successMsg" style="display:none; margin-top:28px; text-align:center; padding:32px; background:rgba(247,201,72,0.1); border:1px solid var(--yellow); border-radius:6px;">
+        <p style="font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--yellow); margin-bottom:8px;">We Got Your Message! 🔧</p>
+        <p style="color:rgba(255,248,240,0.75); font-size:1rem; line-height:1.7;">Thanks for reaching out. We'll be in touch with you shortly. In the meantime, feel free to call us directly.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <strong>Big Beards Mobile Mechanics</strong>
+    Panama City Beach, FL &nbsp;·&nbsp;
+    <!-- ⬇ REPLACE with your actual phone and email -->
+    <a href="tel:+18501234567">(850) 123-4567</a> &nbsp;·&nbsp;
+    <a href="mailto:hello@bigbeardsmechanics.com">hello@bigbeardsmechanics.com</a>
+    <br /><br />
+    © 2025 Big Beards Mobile Mechanics. All rights reserved.
+  </footer>
+
+  <script>
+    // Sticky bar on scroll
+    const stickyBar = document.getElementById('stickyBar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) stickyBar.classList.add('show');
+      else stickyBar.classList.remove('show');
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => observer.observe(r));
+
+    // Form submit handler (client-side only – wire up to backend/Formspree when deploying)
+    function handleSubmit() {
+      const name  = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      if (!name || !phone) {
+        alert('Please enter at least your name and phone number so we can reach you!');
+        return;
+      }
+      document.querySelector('.contact-form').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
